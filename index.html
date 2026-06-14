@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Tiara ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #fff0f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #4b2c35;
+}
+
+.page {
+    width: 100%;
+    max-width: 850px;
+    padding: 20px;
+    text-align: center;
+    z-index: 5;
+}
+
+.envelope-area {
+    min-height: 430px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.envelope {
+    width: 320px;
+    height: 210px;
+    background: #ff6f9f;
+    position: relative;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 18px 45px rgba(255, 79, 129, 0.35);
+    cursor: pointer;
+    animation: float 2.8s ease-in-out infinite;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 110px solid #ff8fb3;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 3;
+}
+
+.envelope::after {
+    content: "💌";
+    position: absolute;
+    font-size: 54px;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope-text {
+    margin-top: 30px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+button {
+    background: #ff4f81;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 79, 129, 0.25);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.letter {
+    display: none;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: rgba(255,255,255,0.96);
+    border-radius: 28px;
+    padding: 35px;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.16);
+    animation: letterUp 1.1s ease forwards;
+}
+
+.letter h1,
+.letter h2 {
+    color: #ff4f81;
+    margin-bottom: 18px;
+}
+
+.photo {
+    width: min(280px, 85%);
+    border-radius: 24px;
+    margin: 14px auto 24px;
+    display: block;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.18);
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.85;
+    margin: 16px 0;
+    text-align: left;
+}
+
+.memory-box {
+    background: #fff0f6;
+    border-left: 5px solid #ff4f81;
+    border-radius: 18px;
+    padding: 18px;
+    margin: 24px 0;
+}
+
+.final {
+    font-size: 28px;
+    color: #ff4f81;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.music-player {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 20;
+    display: none;
+}
+
+.secondary {
+    background: #b86b84;
+}
+
+.heart {
+    position: fixed;
+    top: -25px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 1;
+}
+
+.thanks {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes letterUp {
+    from {
+        opacity: 0;
+        transform: translateY(60px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .envelope {
+        width: 270px;
+        height: 180px;
+    }
+
+    .envelope::before {
+        border-left-width: 135px;
+        border-right-width: 135px;
+        border-top-width: 95px;
+    }
+
+    .letter {
+        padding: 24px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+    .step{
+        display:none;
+        animation:letterUp 0.8s ease forwards;
+    }
+    
+    #step1{
+        display:block;
+    }
+}
+.step{
+    display:none;
+    animation:letterUp 0.8s ease forwards;
+}
+
+#step1{
+    display:block;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="music-player" id="musicControl">
+    <button class="secondary" onclick="toggleMusic()" id="musicBtn">⏸️ Musik</button>
+</div>
+
+<div class="page">
+
+    <div class="envelope-area" id="envelopePage">
+        <div class="envelope" id="envelope" onclick="openLetter()"></div>
+
+        <div class="envelope-text">
+            <strong>Untuk Tiara ❤️</strong><br>
+            Aku menulis sesuatu dari hati. Klik amplop ini pelan-pelan ya.
+        </div>
+
+        <br>
+        <button onclick="openLetter()">Buka Surat 💌</button>
+    </div>
+
+    <div class="letter" id="letterPage">
+
+    <h1>Untuk Perempuan Kesayanganku ❤️</h1>
+
+    <img src="foto.gif" alt="Foto kenangan" class="photo">
+
+    <div id="step1" class="step">
+        <p>
+            Hai Tiara, gimana kabarmu sekarang?
+            Aku pengen kamu baca secuil dari isi hatiku
+        </p>
+
+        <button onclick="nextStep(1)">
+            Lanjut 💌
+        </button>
+    </div>
+
+    <div id="step2" class="step">
+        <p>
+            Aku sadar mungkin selama ini aku terlalu sering mengganggu kamu,
+            terlalu banyak menanyakan hal hal sepele
+        </p>
+
+        <button onclick="nextStep(2)">
+            Lanjut ❤️
+        </button>
+    </div>
+
+    <div id="step3" class="step">
+        <div class="memory-box">
+            <p>
+                Aku minta maaf se tulus tulusnya hati aku, aku ngga mau hubungan kita rusak karena kesalahanku
+                Dengan sepenuh hatiku aku tuangkan semuanya ke sini
+            </p>
+        </div>
+
+        <button onclick="nextStep(3)">
+            Lanjut 🤍
+        </button>
+    </div>
+
+    <div id="step4" class="step">
+        <p>
+            Aku ingin jujur ke kamu, selama ini aku berusaha menjadi sok asik ke dirimu
+            dengan memberikan banyak spam chat ke kamu
+        </p>
+
+        <button onclick="nextStep(4)">
+            Baca Selanjutnya 🌹
+        </button>
+    </div>
+
+    <div id="step5" class="step">
+        <p>
+            Sebelumnya aku sangat berterimakasih karena kamu sudah membuka hatimu untukku
+            Dengan segala keterbatasan dariku aku jujur insecure dengan diriku untuk memilikimu
+        </p>
+
+        <button onclick="nextStep(5)">
+            Lanjut 💕
+        </button>
+    </div>
+
+    <div id="step6" class="step">
+        <p>
+            Aku cuma ingin tau kabarmu tiap waktu, maafkan ke egoisanku yah sayang
+            aku selalu excited untuk setiap pesan yang kamu kirimkan ke aku 
+            aku minta maaf ngancurin hari spesialmu kemarin aku ngga ada maksud sepeti itu
+        </p>
+
+        <button onclick="nextStep(6)">
+            Lanjut ❤️
+        </button>
+    </div>
+
+    <div id="step7" class="step">
+        <h2>Aku benar-benar minta maaf 🤍</h2>
+
+        <p>
+            aku ngerasa diriku belum cukup baik untukmu
+        </p>
+
+        <button onclick="nextStep(7)">
+            Pesan Terakhir 💌
+        </button>
+    </div>
+
+    <div id="step8" class="step">
+        <p>
+            Tapi aku disini bener bener sayang sama kamu, aku ngga tau perasaan ini
+            ngebuat diriku selalu merasa kangen gitu sama kamu makanya aku sering annoy kamu maaf ya sayangku
+            maaf kalau aku kesannya ngejar banget ke kamu, maaf aku berisik ke kamu semua itu karena
+            aku sayang kamu 
+        </p>
+    
+        <div class="final">
+            <span id="typingText"></span>
+        </div>
+    
+        <br>
+    
+        <button onclick="showForgive()">
+            kamu maafin aku? ❤️
+        </button>
+    
+        <div id="forgiveBox" style="display:none; margin-top:20px;">
+    
+            <button onclick="forgiveMe()" style="
+                font-size:20px;
+                padding:18px 35px;
+                background:#ff4f81;
+            ">
+                Aku Maafin Kok Sayang ❤️
+            </button>
+    
+        </div>
+    
+        <p class="thanks" id="thanks">
+            makasih ya sayang udah effort mau baca ini
+            maaf jika aku terlihat sangat ingin waktumu, maaf aku sering lupa dunia mu ngga cuma aku 
+        
+        </p>
+    </div>
+</div>
+    </div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let opened = false;
+let heartInterval = null;
+
+function openLetter() {
+    if (opened) return;
+    opened = true;
+
+    const envelope = document.getElementById("envelope");
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("envelopePage").style.display = "none";
+        document.getElementById("letterPage").style.display = "block";
+        document.getElementById("musicControl").style.display = "block";
+
+        const music = document.getElementById("music");
+        music.volume = 0.45;
+        music.play().catch(() => {
+            document.getElementById("musicBtn").innerText = "▶️ Putar Musik";
+        });
+
+        startHearts();
+    }, 850);
+}
+
+function typeText(text) {
+    const target = document.getElementById("typingText");
+    target.innerHTML = "";
+    let i = 0;
+
+    const typing = setInterval(() => {
+        target.innerHTML += text.charAt(i);
+        i++;
+
+        if (i >= text.length) {
+            clearInterval(typing);
+        }
+    }, 120);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💕";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 24) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+function startHearts() {
+    if (heartInterval) clearInterval(heartInterval);
+
+    heartInterval = setInterval(createHeart, 250);
+}
+
+function replayHearts() {
+    startHearts();
+}
+
+function toggleMusic() {
+    const music = document.getElementById("music");
+    const btn = document.getElementById("musicBtn");
+
+    if (music.paused) {
+        music.play();
+        btn.innerText = "⏸️ Musik";
+    } else {
+        music.pause();
+        btn.innerText = "▶️ Putar Musik";
+    }
+}
+
+function showThankYou() {
+    document.getElementById("thanks").style.display = "block";
+    replayHearts();
+}
+
+function nextStep(current) {
+
+    document.getElementById("step" + current).style.display = "none";
+
+    const next = document.getElementById("step" + (current + 1));
+
+    if (next) {
+
+        next.style.display = "block";
+
+        if (current + 1 === 8) {
+            typeText("Maafin aku ❤️");
+        }
+
+    }
+}
+function showForgive() {
+    document.getElementById("thanks").style.display = "block";
+    document.getElementById("forgiveBox").style.display = "block";
+
+    // efek hati saat tombol muncul
+    for (let i = 0; i < 10; i++) {
+        setTimeout(createHeart, i * 150);
+    }
+}
+    function forgiveMe() {
+
+        const box = document.getElementById("forgiveBox");
+    
+        box.innerHTML = `
+        <div style="
+            margin-top:20px;
+            padding:25px;
+            background:#fff0f6;
+            border-radius:20px;
+            color:#ff4f81;
+            animation: letterUp 0.8s ease;
+        ">
+    
+            <div style="font-size:24px;font-weight:bold;">
+                ❤️ Aku Maafin Kok Sayang ❤️
+            </div>
+    
+            <br>
+    
+            Makasih ya sudah tetap bertahan 🤍
+    
+            <br><br>
+    
+            Aku sayang kamu juga ❤️
+    
+            <hr style="margin:25px 0;border:none;border-top:2px dashed #ff9dbb;">
+    
+            <div style="font-size:20px;font-weight:bold;">
+                🤫 Behind The Scene
+            </div>
+    
+            <br>
+    
+            Sebenernya aku bikin web ini sekitar
+            <b>5 jam sayang wkwk 😭❤️</b>
+    
+            <br><br>
+    
+            Berkali-kali error, revisi, upload ulang...
+            tapi tetap aku lanjutin karena kamu spesial 💕
+    
+            <br><br>
+    
+            <img src="fotoku.jpg"
+                 style="width:220px;border-radius:18px;
+                 box-shadow:0 10px 25px rgba(0,0,0,.2);">
+    
+            <br><br>
+    
+            Programmernya lebih sibuk kangen daripada ngoding 😭❤️
+        </div>
+    `;
+    
+        for(let i = 0; i < 40; i++){
+            setTimeout(createHeart, i * 120);
+        }
+    }
+</script>
+
+</body>
+</html>
